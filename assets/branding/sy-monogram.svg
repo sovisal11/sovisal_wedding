@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140" role="img" aria-label="S and Y wedding monogram">
+  <g fill="none" stroke="#C4A16A" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="120" cy="70" rx="82" ry="52" stroke-width="2" opacity=".7"/>
+    <path d="M55 70c24-42 56-42 65 0 9 42 41 42 65 0" stroke-width="3"/>
+  </g>
+  <text x="120" y="86" text-anchor="middle" fill="#DCC49A" font-family="Georgia, serif" font-size="58" letter-spacing="2">S&amp;Y</text>
+</svg>
