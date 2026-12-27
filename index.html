@@ -1,1150 +1,234 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="km">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        champagne: {
-                            50: '#FAF9F3',
-                            100: '#F1EFE3',
-                            200: '#DEDCCB',
-                            300: '#C8BD91',
-                            400: '#71866F',
-                            500: '#286047',
-                            600: '#174431',
-                        },
-                        blush: {
-                            50: '#F9F6EC',
-                            100: '#F0EAD8',
-                            200: '#DCCFA9',
-                            300: '#C2AD75',
-                            400: '#A58D54',
-                        },
-                        rosewood: '#292F2A'
-                    },
-                    fontFamily: {
-                        serif: ['Playfair Display', 'Georgia', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                        cursive: ['Great Vibes', 'cursive']
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts -->
+    <meta name="theme-color" content="#39191D">
+    <meta property="og:title" content="Loeung Sovisal & LY Chhun Y — Wedding Invitation">
+    <meta name="twitter:title" content="Loeung Sovisal & LY Chhun Y — Wedding Invitation">
+    <title>Loeung Sovisal &amp; LY Chhun Y — Our Wedding Day</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .font-cursive { font-family: 'Great Vibes', cursive; }
-        .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-        .font-sans { font-family: 'Inter', sans-serif; }
-        :root {
-            color-scheme: light;
-            --emerald: #286047;
-            --forest: #174431;
-            --sage: #71866F;
-            --gold: #A58D54;
-            --ivory: #FAF9F3;
-            --cream: #F1EFE3;
-            --charcoal: #292F2A;
-        }
-        body {
-            background-color: var(--ivory);
-            color: var(--charcoal);
-            background-image: radial-gradient(ellipse at 50% 8%, rgba(200, 189, 145, 0.09), transparent 48%);
-        }
-        nav {
-            box-shadow: 0 8px 28px rgba(23, 68, 49, 0.06);
-        }
-        #hero {
-            isolation: isolate;
-        }
-        #hero::before,
-        #hero::after {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-            z-index: 0;
-        }
-        #hero::before {
-            inset: 1.15rem;
-            border: 1px solid rgba(165, 141, 84, 0.22);
-            border-radius: 2px;
-        }
-        #hero::after {
-            inset: 1.15rem;
-            opacity: 0.52;
-            background:
-                linear-gradient(var(--gold), var(--gold)) left top / 2.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left top / 1px 2.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 2.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 1px 2.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 2.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 1px 2.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 2.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 1px 2.25rem no-repeat;
-        }
-        #hero > div {
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-        }
-        #bride-hosts,
-        #groom-hosts {
-            color: var(--forest);
-            letter-spacing: 0.025em;
-        }
-        #couple-names {
-            letter-spacing: -0.035em;
-            text-shadow: 0 2px 24px rgba(23, 68, 49, 0.08);
-        }
-        #couple-names + p {
-            letter-spacing: 0.045em;
-        }
-        #countdown {
-            background: linear-gradient(135deg, #F5F3E9 0%, #FBFAF5 52%, #F1EFE3 100%);
-        }
-        #countdown .grid > div {
-            background: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 12px 30px rgba(23, 68, 49, 0.055);
-            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-        }
-        #countdown .grid > div:hover {
-            transform: translateY(-3px);
-            border-color: rgba(165, 141, 84, 0.55);
-            box-shadow: 0 16px 34px rgba(23, 68, 49, 0.1);
-        }
-        #timeline {
-            background: linear-gradient(180deg, var(--ivory), #F6F4EB 100%);
-        }
-        #timeline .timeline-card,
-        #schedule .max-w-3xl > div {
-            background: rgba(255, 255, 255, 0.82);
-            border-color: rgba(165, 141, 84, 0.28);
-            box-shadow: 0 18px 42px rgba(23, 68, 49, 0.075);
-        }
-        #timeline .timeline-card {
-            border-radius: 1rem;
-        }
-        #schedule {
-            background:
-                radial-gradient(ellipse at 50% 10%, rgba(200, 189, 145, 0.12), transparent 58%),
-                var(--ivory);
-        }
-        #schedule .max-w-3xl > div {
-            position: relative;
-            border-radius: 1.5rem;
-            outline: 1px solid rgba(165, 141, 84, 0.12);
-            outline-offset: 5px;
-        }
-        #wishes {
-            background: linear-gradient(180deg, #F6F4EB, #FBFAF5);
-        }
-        #wish-form-panel {
-            border-color: rgba(165, 141, 84, 0.28);
-            box-shadow: 0 12px 32px rgba(23, 68, 49, 0.055);
-        }
-        #wish-form-panel {
-            background: rgba(255, 255, 255, 0.72);
-        }
-        footer {
-            background: linear-gradient(180deg, #F1EFE3, #E9E8D9);
-            border-color: rgba(165, 141, 84, 0.35);
-        }
-        #countdown-heading,
-        #timeline-heading,
-        #venue-heading,
-        #guestbook-heading {
-            letter-spacing: -0.025em;
-        }
-        #countdown-heading::after,
-        #timeline-heading::after,
-        #venue-heading::after,
-        #guestbook-heading::after {
-            content: "";
-            display: block;
-            width: 3rem;
-            height: 1px;
-            margin: 0.85rem auto 0;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-        }
-        body {
-            background-color: var(--forest);
-            background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(165, 141, 84, 0.12), transparent 42%),
-                linear-gradient(145deg, #143b2c, #1b4c37 48%, #123526);
-        }
-        #hero {
-            min-height: 100vh;
-            padding: 7rem 1rem 3rem;
-            background:
-                radial-gradient(ellipse at 50% 38%, rgba(200, 189, 145, 0.14), transparent 56%),
-                linear-gradient(135deg, #143b2c, #1b4c37 52%, #123526);
-        }
-        #hero::before {
-            inset: 1.1rem;
-            border-color: rgba(213, 190, 124, 0.42);
-        }
-        #hero::after {
-            inset: 1.1rem;
-            opacity: 0.82;
-            background:
-                linear-gradient(var(--gold), var(--gold)) left top / 3.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left top / 1px 3.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 3.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 1px 3.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 3.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 1px 3.25rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 3.25rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 1px 3.25rem no-repeat;
-        }
-        #hero > div {
-            position: relative;
-            width: min(100%, 70rem);
-            max-width: 70rem;
-            padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
-            border: 1px solid rgba(165, 141, 84, 0.72);
-            outline: 1px solid rgba(250, 249, 243, 0.5);
-            outline-offset: 7px;
-            background:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 34%),
-                repeating-linear-gradient(135deg, rgba(165, 141, 84, 0.025) 0 1px, transparent 1px 7px),
-                linear-gradient(145deg, #fbfaf5, #f1efe3 62%, #f8f6ed);
-            box-shadow:
-                0 35px 90px rgba(5, 25, 17, 0.34),
-                0 12px 28px rgba(5, 25, 17, 0.16),
-                inset 0 0 0 7px rgba(255, 255, 255, 0.58),
-                inset 0 0 0 8px rgba(165, 141, 84, 0.22);
-        }
-        #hero > div::before,
-        #hero > div::after {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-        }
-        #hero > div::before {
-            inset: 1rem;
-            border: 1px solid rgba(165, 141, 84, 0.26);
-        }
-        #hero > div::after {
-            inset: 1rem;
-            opacity: 0.6;
-            background:
-                linear-gradient(var(--gold), var(--gold)) left top / 1.6rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left top / 1px 1.6rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 1.6rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right top / 1px 1.6rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 1.6rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) left bottom / 1px 1.6rem no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 1.6rem 1px no-repeat,
-                linear-gradient(var(--gold), var(--gold)) right bottom / 1px 1.6rem no-repeat;
-        }
-        #hero > div > * {
-            position: relative;
-            z-index: 1;
-        }
-        #bride-hosts,
-        #groom-hosts {
-            padding: 0.9rem 1rem;
-            border-top: 1px solid rgba(165, 141, 84, 0.34);
-            border-bottom: 1px solid rgba(165, 141, 84, 0.34);
-        }
-        #bride-hosts p,
-        #groom-hosts p {
-            font-size: clamp(0.92rem, 1.8vw, 1.2rem);
-            letter-spacing: 0.045em;
-        }
-        #guest-greeting {
-            color: #8b7440;
-            font-size: clamp(1.05rem, 2vw, 1.35rem);
-            letter-spacing: 0.035em;
-        }
-        #guest-greeting::after {
-            content: "";
-            display: block;
-            width: 2.5rem;
-            height: 1px;
-            margin: 0.85rem auto 0;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-        }
-        #couple-names {
-            margin-top: 0.25rem;
-            margin-bottom: 1.5rem;
-            color: #174431;
-            font-size: clamp(2.15rem, 6.2vw, 5.2rem);
-            letter-spacing: -0.045em;
-            line-height: 1.12;
-            text-shadow:
-                0 1px 0 rgba(255, 255, 255, 0.9),
-                0 2px 0 rgba(165, 141, 84, 0.24),
-                0 12px 28px rgba(23, 68, 49, 0.12);
-        }
-        #couple-names > span {
-            white-space: nowrap;
-        }
-        #couple-names > span[aria-hidden="true"] {
-            color: var(--gold);
-            font-size: 0.55em;
-        }
-        #hero > div > div:has(> .rounded-t-full) {
-            padding: 0.65rem;
-            border: 1px solid rgba(165, 141, 84, 0.72);
-            background: linear-gradient(145deg, #fffdf7, #e8e4d4);
-            box-shadow:
-                0 20px 45px rgba(23, 68, 49, 0.22),
-                inset 0 0 0 4px rgba(255, 255, 255, 0.82);
-        }
-        #hero > div > div:has(> .rounded-t-full) > div:first-child {
-            outline: 1px solid rgba(165, 141, 84, 0.45);
-            outline-offset: 3px;
-        }
-        #hero > div > div:has(> .rounded-t-full) img {
-            transition: transform 700ms ease;
-        }
-        #hero > div > div:last-child a {
-            background: linear-gradient(135deg, #286047, #174431);
-            border: 1px solid rgba(165, 141, 84, 0.7);
-            box-shadow: 0 8px 20px rgba(23, 68, 49, 0.16);
-            letter-spacing: 0.045em;
-        }
-        #hero > div > div:last-child button {
-            border-color: rgba(165, 141, 84, 0.58);
-            background: rgba(255, 255, 255, 0.3);
-            letter-spacing: 0.045em;
-        }
-        #countdown,
-        #timeline,
-        #schedule,
-        #wishes {
-            position: relative;
-            padding-top: clamp(4rem, 8vw, 7rem);
-            padding-bottom: clamp(4rem, 8vw, 7rem);
-            border-color: rgba(200, 189, 145, 0.38);
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(200, 189, 145, 0.15), transparent 56%),
-                linear-gradient(145deg, #143b2c, #1b4c37 52%, #123526);
-        }
-        #countdown > .max-w-4xl,
-        #timeline > .max-w-4xl,
-        #schedule > .max-w-5xl,
-        #wishes > .max-w-5xl {
-            position: relative;
-            padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
-            border: 1px solid rgba(165, 141, 84, 0.74);
-            outline: 1px solid rgba(250, 249, 243, 0.46);
-            outline-offset: 6px;
-            background:
-                repeating-linear-gradient(135deg, rgba(165, 141, 84, 0.022) 0 1px, transparent 1px 8px),
-                linear-gradient(145deg, #fbfaf5, #f1efe3 72%, #f8f6ed);
-            box-shadow:
-                0 28px 65px rgba(5, 25, 17, 0.3),
-                inset 0 0 0 6px rgba(255, 255, 255, 0.62),
-                inset 0 0 0 7px rgba(165, 141, 84, 0.18);
-        }
-        #countdown > .max-w-4xl::before,
-        #timeline > .max-w-4xl::before,
-        #schedule > .max-w-5xl::before,
-        #wishes > .max-w-5xl::before {
-            content: "";
-            position: absolute;
-            inset: 0.8rem;
-            border: 1px solid rgba(165, 141, 84, 0.22);
-            pointer-events: none;
-        }
-        #countdown > .max-w-4xl > *,
-        #timeline > .max-w-4xl > *,
-        #schedule > .max-w-5xl > *,
-        #wishes > .max-w-5xl > * {
-            position: relative;
-            z-index: 1;
-        }
-        #countdown .grid > div {
-            border-color: rgba(200, 189, 145, 0.62);
-            background: linear-gradient(155deg, #286047, #174431);
-            box-shadow:
-                0 12px 25px rgba(23, 68, 49, 0.18),
-                inset 0 0 0 3px rgba(255, 255, 255, 0.07);
-        }
-        #countdown .grid > div span:first-child {
-            color: #fbfaf5;
-            text-shadow: 0 2px 14px rgba(5, 25, 17, 0.25);
-        }
-        #countdown .grid > div span:last-child {
-            color: #dfcf9f;
-        }
-        #timeline > .max-w-4xl {
-            max-width: 62rem;
-        }
-        #timeline .timeline-card {
-            position: relative;
-            border-color: rgba(165, 141, 84, 0.44);
-            background: linear-gradient(145deg, #fffdf8, #f3f0e5);
-            box-shadow:
-                0 12px 30px rgba(23, 68, 49, 0.1),
-                inset 0 0 0 3px rgba(255, 255, 255, 0.7);
-        }
-        #timeline .timeline-card:hover,
-        #timeline .timeline-card:focus-within {
-            box-shadow: 0 18px 36px rgba(23, 68, 49, 0.17);
-        }
-        #timeline .timeline-card summary {
-            border-bottom: 1px solid transparent;
-        }
-        #timeline .timeline-card[open] summary {
-            border-color: rgba(165, 141, 84, 0.25);
-        }
-        #timeline > .max-w-4xl > div > .relative > div[aria-hidden="true"] {
-            background: linear-gradient(180deg, rgba(165, 141, 84, 0.3), var(--gold), rgba(165, 141, 84, 0.3));
-        }
-        #timeline .timeline-item > div[aria-hidden="true"] {
-            background: linear-gradient(145deg, #d8c78c, #9f8648);
-            box-shadow: 0 0 0 4px #f4f0e4, 0 0 0 5px rgba(165, 141, 84, 0.36);
-        }
-        #schedule .max-w-3xl > div {
-            background:
-                repeating-linear-gradient(135deg, rgba(165, 141, 84, 0.025) 0 1px, transparent 1px 8px),
-                linear-gradient(145deg, #fffdf8, #f1efe3);
-            box-shadow:
-                0 20px 48px rgba(23, 68, 49, 0.12),
-                inset 0 0 0 5px rgba(255, 255, 255, 0.72);
-        }
-        #schedule .max-w-3xl > div::before {
-            content: "";
-            position: absolute;
-            inset: 0.75rem;
-            border: 1px solid rgba(165, 141, 84, 0.24);
-            pointer-events: none;
-        }
-        #schedule .max-w-3xl > div > * {
-            position: relative;
-            z-index: 1;
-        }
-        #schedule [data-wedding-map] {
-            background: linear-gradient(145deg, #286047, #174431);
-            border-color: rgba(165, 141, 84, 0.72);
-            color: #fbfaf5;
-            box-shadow: 0 8px 20px rgba(23, 68, 49, 0.15);
-        }
-        #schedule [data-wedding-map] i {
-            color: #dfcf9f;
-        }
-        #wishes #wish-form-panel {
-            background: linear-gradient(145deg, #f8f6ed, #ebe9da);
-            border-color: rgba(165, 141, 84, 0.46);
-            box-shadow: 0 18px 38px rgba(23, 68, 49, 0.11);
-        }
-        #wishes input,
-        #wishes textarea {
-            background-color: rgba(255, 255, 255, 0.82);
-            border-color: rgba(165, 141, 84, 0.38);
-        }
-        #wish-form button[type="submit"] {
-            background: linear-gradient(135deg, #286047, #174431);
-            border: 1px solid rgba(165, 141, 84, 0.68);
-            color: #fbfaf5;
-        }
-        footer {
-            position: relative;
-            padding-top: 3.5rem;
-            padding-bottom: 3.5rem;
-            border-color: rgba(200, 189, 145, 0.38);
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(200, 189, 145, 0.12), transparent 65%),
-                linear-gradient(145deg, #143b2c, #102f23);
-            color: rgba(250, 249, 243, 0.78);
-        }
-        footer #footer-couple-names {
-            color: #dfcf9f;
-            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.22);
-        }
-        footer .text-rosewood\/50 {
-            color: rgba(250, 249, 243, 0.52);
-        }
-        a, button, summary {
-            -webkit-tap-highlight-color: transparent;
-        }
-        section[id] { scroll-margin-top: 5rem; }
-        @media (max-width: 767px) {
-            section[id] { scroll-margin-top: 5rem; }
-            nav .mobile-section-links { display: none; }
-            #hero {
-                padding: 6.25rem 0.75rem 2rem;
-            }
-            #hero::before,
-            #hero::after {
-                inset: 0.55rem;
-            }
-            #hero > div {
-                padding: 2.5rem 1.15rem;
-            }
-            #hero > div::before,
-            #hero > div::after {
-                inset: 0.65rem;
-            }
-            #bride-hosts,
-            #groom-hosts {
-                padding: 0.65rem 0.25rem;
-            }
-            #bride-hosts p,
-            #groom-hosts p {
-                font-size: clamp(0.76rem, 3.4vw, 0.9rem);
-                letter-spacing: 0;
-            }
-            #couple-names {
-                font-size: clamp(1.9rem, 9vw, 3rem);
-            }
-            #countdown > .max-w-4xl,
-            #timeline > .max-w-4xl,
-            #schedule > .max-w-5xl,
-            #wishes > .max-w-5xl {
-                padding: 2.5rem 1.1rem;
-            }
-            #countdown > .max-w-4xl::before,
-            #timeline > .max-w-4xl::before,
-            #schedule > .max-w-5xl::before,
-            #wishes > .max-w-5xl::before {
-                inset: 0.55rem;
-            }
-        }
-        
-        .timeline-item {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
-        }
-        .timeline-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .timeline-card {
-            transition: transform 250ms ease, box-shadow 250ms ease;
-        }
-        .timeline-card:hover,
-        .timeline-card:focus-within {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 35px rgba(74, 46, 43, 0.12);
-        }
-        :focus-visible {
-            outline: 3px solid var(--gold);
-            outline-offset: 3px;
-        }
-        .skip-link {
-            position: fixed;
-            top: 0.5rem;
-            left: 0.5rem;
-            z-index: 60;
-            transform: translateY(-150%);
-        }
-        .skip-link:focus {
-            transform: translateY(0);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .timeline-item {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/wedding.css">
+    <script src="content/english.js" defer></script>
+    <script src="content/khmer.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="js/wedding.js" defer></script>
 </head>
-<body class="bg-champagne-50 text-rosewood font-sans antialiased selection:bg-blush-200">
-
-    <a href="#main-content" class="skip-link rounded-lg bg-white px-4 py-3 text-rosewood shadow-lg">Skip to content</a>
-
-    <!-- Sticky Navigation -->
-    <nav aria-label="Main navigation" class="fixed top-0 left-0 right-0 z-40 bg-champagne-50/90 backdrop-blur-md border-b border-champagne-200/60 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap md:flex-nowrap justify-between items-center gap-y-2">
-            <a id="couple-monogram" href="#hero" aria-label="Back to the wedding invitation" class="font-cursive text-3xl md:text-4xl text-champagne-600 hover:opacity-80 transition"></a>
-            <div role="group" aria-label="Section links" class="mobile-section-links order-3 w-full flex flex-wrap items-center gap-x-0.5 text-xs font-medium tracking-normal md:order-none md:w-auto md:flex-nowrap md:gap-x-8 md:text-sm md:tracking-wide">
-                <a href="#hero" class="inline-flex min-h-11 items-center px-1 hover:text-champagne-500 transition">Home</a>
-                <a href="#countdown" class="inline-flex min-h-11 items-center px-1 hover:text-champagne-500 transition">Countdown</a>
-                <a href="#timeline" class="inline-flex min-h-11 items-center px-1 hover:text-champagne-500 transition">Timeline</a>
-                <a href="#schedule" class="inline-flex min-h-11 items-center px-1 hover:text-champagne-500 transition">Venue</a>
-                <a href="#wishes" class="inline-flex min-h-11 items-center px-1 hover:text-champagne-500 transition">Leave a Wish</a>
-            </div>
-            <a href="camera.html" class="flex min-h-11 items-center gap-2 bg-rosewood text-champagne-50 hover:bg-champagne-600 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition shadow-md hover:shadow-lg transform active:scale-95">
-                <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
-                <span>Guest Camera</span>
-            </a>
+<body>
+    <div id="curtain-stage" role="dialog" aria-label="Open the wedding invitation" aria-modal="true">
+        <div class="theatre-light" aria-hidden="true"></div>
+        <div class="curtain curtain-left" aria-hidden="true">
+            <span class="fold fold-one"></span><span class="fold fold-two"></span><span class="fold fold-three"></span>
         </div>
+        <div class="curtain curtain-right" aria-hidden="true">
+            <span class="fold fold-one"></span><span class="fold fold-two"></span><span class="fold fold-three"></span>
+        </div>
+        <div class="curtain-swag curtain-swag-left" aria-hidden="true"></div>
+        <div class="curtain-swag curtain-swag-right" aria-hidden="true"></div>
+        <div class="curtain-crown" aria-hidden="true"></div>
+        <div class="opening-welcome">
+            <div class="opening-monogram" aria-hidden="true"><img src="assets/branding/sy-monogram.svg" alt="" width="240" height="140"></div>
+            <p data-i18n="curtainSubtitle">A Royal Cambodian Celebration</p>
+            <button id="open-curtain" type="button"><span data-i18n="openInvitation">Open Invitation</span></button>
+        </div>
+    </div>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-monogram" id="couple-monogram" href="#hero" aria-label="Back to the invitation"><img src="assets/branding/sy-monogram.svg" alt="S and Y wedding monogram" width="240" height="140"></a>
+        <div class="nav-links" role="group" aria-label="Section links">
+            <a class="active" href="#hero" data-i18n="navInvitation">The Invitation</a>
+            <a href="#countdown" data-i18n="navDate">The Date</a>
+            <a href="#timeline" data-i18n="navCelebration">Celebration</a>
+            <a href="#schedule" data-i18n="navVenue">The Venue</a>
+        </div>
+        <a class="camera-link" href="camera.html">
+            <i data-lucide="camera" aria-hidden="true"></i><span data-i18n="guestCamera">Guest Camera</span>
+        </a>
     </nav>
 
     <main id="main-content" tabindex="-1">
-    <!-- Hero Section -->
-    <section id="hero" class="min-h-screen pt-24 pb-12 flex items-center justify-center relative overflow-hidden bg-gradient-to-b from-champagne-100/50 via-champagne-50 to-champagne-50">
-        <div class="max-w-5xl mx-auto px-4 text-center z-10 flex flex-col items-center">
-            <div class="grid grid-cols-2 gap-5 sm:gap-16 w-full max-w-3xl mb-10">
-                <div id="bride-hosts" role="group" aria-label="Parents of the bride" class="space-y-1 text-center"></div>
-                <div id="groom-hosts" role="group" aria-label="Parents of the groom" class="space-y-1 text-center"></div>
-            </div>
+        <section id="hero" class="hero" aria-label="Wedding invitation">
+            <div class="hero-grain" aria-hidden="true"></div>
+            <img class="hero-floral floral-left" src="assets/royal-florals.svg" alt="" aria-hidden="true">
+            <img class="hero-floral floral-right" src="assets/royal-florals.svg" alt="" aria-hidden="true">
+            <div class="floating-butterfly butterfly-one" aria-hidden="true"></div>
+            <div class="floating-butterfly butterfly-two" aria-hidden="true"></div>
 
-            <div class="mb-5">
-                <p id="guest-greeting" class="font-serif text-lg sm:text-xl text-champagne-600 tracking-wide"></p>
-                <p id="guest-load-status" class="hidden mt-2 text-xs text-rosewood/70" role="status"></p>
-            </div>
+            <article class="invitation">
+                <div class="invitation-ornament" aria-hidden="true"></div>
+                <div class="invitation-inner">
+                    <p id="guest-greeting" class="guest-greeting"></p>
+                    <p id="guest-load-status" class="guest-status" role="status"></p>
 
-            <div class="font-serif text-base sm:text-lg md:text-xl italic text-rosewood/80 leading-relaxed mb-7">
-                <p>Together with their families</p>
-                <p class="my-1">request the pleasure of your company</p>
-                <p>at the celebration of their marriage</p>
-            </div>
-
-            <h1 id="couple-names" class="flex flex-col sm:flex-row items-center justify-center gap-x-5 font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-rosewood mb-6 tracking-tight">
-                <span id="bride-name"></span>
-                <span aria-hidden="true" class="text-champagne-500 text-3xl sm:text-4xl">&amp;</span>
-                <span id="groom-name"></span>
-            </h1>
-
-            <p class="text-base md:text-lg font-serif italic text-champagne-600 mb-8">
-                <span>Save the Date • </span><span data-wedding-date></span><br>
-                <span data-wedding-location></span>
-            </p>
-
-            <!-- Couple Photo Frame -->
-            <div class="relative w-48 h-60 sm:w-56 sm:h-72 mb-8 rounded-t-full p-3 bg-white shadow-xl ring-1 ring-champagne-200 group">
-                <div class="w-full h-full rounded-t-full overflow-hidden relative">
-                    <img id="couple-photo" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=800" 
-                         alt="" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out"
-                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/E7E3D1/174431?text=Wedding+Photo'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-rosewood/20 via-transparent to-transparent"></div>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a href="#schedule" class="px-8 py-3 bg-champagne-600 hover:bg-champagne-500 text-white rounded-full font-medium transition shadow-md text-center">
-                    Event Details
-                </a>
-                <a href="camera.html" class="min-h-11 px-8 py-3 border border-rosewood/30 hover:border-rosewood text-rosewood rounded-full font-medium transition flex items-center justify-center gap-2">
-                    <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i> Open Guest Camera
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Live Countdown Section -->
-    <section id="countdown" aria-labelledby="countdown-heading" class="py-16 bg-white border-y border-champagne-200/50">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 id="countdown-heading" class="font-serif text-2xl md:text-3xl text-rosewood mb-2">Counting Down To Our Forever</h2>
-            <p class="text-sm text-champagne-600 mb-8 uppercase tracking-widest"><span data-wedding-date></span> • <span data-wedding-location></span></p>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl mx-auto" aria-label="Wedding countdown" aria-live="off">
-                <div class="p-4 sm:p-6 bg-champagne-50 rounded-2xl border border-champagne-200/60 shadow-sm">
-                    <span id="count-days" class="font-serif text-3xl sm:text-5xl font-semibold text-rosewood block">00</span>
-                    <span class="text-xs uppercase tracking-wider text-champagne-600 mt-1 block">Days</span>
-                </div>
-                <div class="p-4 sm:p-6 bg-champagne-50 rounded-2xl border border-champagne-200/60 shadow-sm">
-                    <span id="count-hours" class="font-serif text-3xl sm:text-5xl font-semibold text-rosewood block">00</span>
-                    <span class="text-xs uppercase tracking-wider text-champagne-600 mt-1 block">Hours</span>
-                </div>
-                <div class="p-4 sm:p-6 bg-champagne-50 rounded-2xl border border-champagne-200/60 shadow-sm">
-                    <span id="count-mins" class="font-serif text-3xl sm:text-5xl font-semibold text-rosewood block">00</span>
-                    <span class="text-xs uppercase tracking-wider text-champagne-600 mt-1 block">Minutes</span>
-                </div>
-                <div class="p-4 sm:p-6 bg-champagne-50 rounded-2xl border border-champagne-200/60 shadow-sm">
-                    <span id="count-secs" class="font-serif text-3xl sm:text-5xl font-semibold text-rosewood block">00</span>
-                    <span class="text-xs uppercase tracking-wider text-champagne-600 mt-1 block">Seconds</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Scroll-Revealed Event Timeline -->
-    <section id="timeline" aria-labelledby="timeline-heading" class="py-20 bg-gradient-to-b from-champagne-50 to-white overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="text-center mb-14">
-                <span class="text-xs uppercase tracking-widest text-champagne-600 font-semibold">The Day at a Glance</span>
-                <h2 id="timeline-heading" class="font-serif text-4xl text-rosewood mt-1">Our Wedding Timeline</h2>
-                <p class="text-sm text-rosewood/70 mt-3 max-w-lg mx-auto">
-                    A few lovely moments are taking shape. Open each card for details; times and notes marked TBA are placeholders for now.
-                </p>
-            </div>
-
-            <div class="relative max-w-2xl mx-auto">
-                <div class="absolute left-5 sm:left-1/2 top-2 bottom-2 w-px bg-champagne-300 sm:-translate-x-1/2" aria-hidden="true"></div>
-                <div class="space-y-8 sm:space-y-10">
-                    <article class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-10 items-start">
-                        <div class="absolute left-5 sm:left-1/2 top-6 z-10 w-3 h-3 rounded-full bg-champagne-500 ring-4 ring-white sm:-translate-x-1/2" aria-hidden="true"></div>
-                        <div class="pl-12 sm:pl-0 sm:pr-2 sm:text-right">
-                            <details class="timeline-card group bg-white rounded-2xl border border-champagne-200/80 shadow-sm overflow-hidden">
-                                <summary class="list-none cursor-pointer p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-600">
-                                    <div class="flex sm:flex-row-reverse items-center sm:justify-end gap-3 text-champagne-600 mb-2">
-                                        <span id="timeline-welcome-time" class="text-[11px] font-semibold uppercase tracking-widest"></span>
-                                    </div>
-                                    <h3 class="font-serif text-xl text-rosewood">A warm welcome</h3>
-                                    <p class="text-sm text-rosewood/65 mt-1">Guest arrival and welcome.</p>
-                                    <span class="inline-block text-[11px] text-champagne-600 mt-3 group-open:hidden">Tap for details +</span>
-                                    <span class="hidden text-[11px] text-champagne-600 mt-3 group-open:inline-block">Hide details −</span>
-                                </summary>
-                                <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-sm leading-relaxed text-rosewood/70">Guest arrival details will be announced.</p>
-                            </details>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-10 items-start">
-                        <div class="absolute left-5 sm:left-1/2 top-6 z-10 w-3 h-3 rounded-full bg-blush-400 ring-4 ring-white sm:-translate-x-1/2" aria-hidden="true"></div>
-                        <div class="pl-12 sm:pl-0 sm:col-start-2 sm:pl-2">
-                            <details class="timeline-card group bg-white rounded-2xl border border-champagne-200/80 shadow-sm overflow-hidden">
-                                <summary class="list-none cursor-pointer p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-600">
-                                    <div class="flex items-center gap-3 text-champagne-600 mb-2">
-                                        <span id="timeline-ceremony-time" class="text-[11px] font-semibold uppercase tracking-widest"></span>
-                                    </div>
-                                    <h3 class="font-serif text-xl text-rosewood">The ceremony</h3>
-                                    <span class="inline-block text-[11px] text-champagne-600 mt-3 group-open:hidden">Tap for details +</span>
-                                    <span class="hidden text-[11px] text-champagne-600 mt-3 group-open:inline-block">Hide details −</span>
-                                </summary>
-                                <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-sm leading-relaxed text-rosewood/70">Ceremony details will be announced.</p>
-                            </details>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-10 items-start">
-                        <div class="absolute left-5 sm:left-1/2 top-6 z-10 w-3 h-3 rounded-full bg-champagne-500 ring-4 ring-white sm:-translate-x-1/2" aria-hidden="true"></div>
-                        <div class="pl-12 sm:pl-0 sm:pr-2 sm:text-right">
-                            <details class="timeline-card group bg-white rounded-2xl border border-champagne-200/80 shadow-sm overflow-hidden">
-                                <summary class="list-none cursor-pointer p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-600">
-                                    <div class="flex sm:flex-row-reverse items-center sm:justify-end gap-3 text-champagne-600 mb-2">
-                                        <i data-lucide="camera" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
-                                        <span class="text-[11px] font-semibold uppercase tracking-widest">To be announced</span>
-                                    </div>
-                                    <h3 class="font-serif text-xl text-rosewood">Cocktail hour</h3>
-                                    <p class="text-sm text-rosewood/65 mt-1">Reception details to be announced</p>
-                                    <span class="inline-block text-[11px] text-champagne-600 mt-3 group-open:hidden">Tap for details +</span>
-                                    <span class="hidden text-[11px] text-champagne-600 mt-3 group-open:inline-block">Hide details −</span>
-                                </summary>
-                                <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-sm leading-relaxed text-rosewood/70">Reception schedule and venue details will be announced.</p>
-                            </details>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-10 items-start">
-                        <div class="absolute left-5 sm:left-1/2 top-6 z-10 w-3 h-3 rounded-full bg-blush-400 ring-4 ring-white sm:-translate-x-1/2" aria-hidden="true"></div>
-                        <div class="pl-12 sm:pl-0 sm:col-start-2 sm:pl-2">
-                            <details class="timeline-card group bg-white rounded-2xl border border-champagne-200/80 shadow-sm overflow-hidden">
-                                <summary class="list-none cursor-pointer p-5 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-600">
-                                    <div class="flex items-center gap-3 text-champagne-600 mb-2">
-                                        <i data-lucide="music-2" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
-                                        <span class="text-[11px] font-semibold uppercase tracking-widest">To be announced</span>
-                                    </div>
-                                    <h3 class="font-serif text-xl text-rosewood">Dinner & dancing</h3>
-                                    <p class="text-sm text-rosewood/65 mt-1">Celebration details to be announced</p>
-                                    <span class="inline-block text-[11px] text-champagne-600 mt-3 group-open:hidden">Tap for details +</span>
-                                    <span class="hidden text-[11px] text-champagne-600 mt-3 group-open:inline-block">Hide details −</span>
-                                </summary>
-                                <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-sm leading-relaxed text-rosewood/70">Celebration details will be announced.</p>
-                            </details>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Venue Details -->
-    <section id="schedule" aria-labelledby="venue-heading" class="py-20 bg-champagne-50">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="text-center mb-16">
-                <span class="text-xs uppercase tracking-widest text-champagne-600 font-semibold">Celebration Location</span>
-                <h2 id="venue-heading" class="font-serif text-4xl text-rosewood mt-1">About The Venue</h2>
-            </div>
-
-            <div class="max-w-3xl mx-auto">
-                <div class="bg-white p-8 sm:p-10 rounded-3xl border border-champagne-200/80 shadow-md text-center">
-                    <div class="flex items-center justify-center gap-3 text-champagne-600 mb-5">
-                        <i data-lucide="landmark" class="w-6 h-6" aria-hidden="true"></i>
-                        <span class="text-sm font-semibold uppercase tracking-wider">Wedding Venue</span>
+                    <div class="family-line">
+                        <div id="groom-hosts" class="family family-groom" role="group" aria-label="Parents of the groom"></div>
+                        <div class="family-seal" aria-hidden="true"><span></span></div>
+                        <div id="bride-hosts" class="family family-bride" role="group" aria-label="Parents of the bride"></div>
                     </div>
-                    <h3 id="venue-name" class="font-serif text-2xl sm:text-3xl text-rosewood mb-4"></h3>
-                    <p id="venue-description" class="text-sm sm:text-base text-rosewood/80 leading-relaxed mb-7"></p>
-                    <a data-wedding-map target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 bg-champagne-50 hover:bg-champagne-100 border border-champagne-200 text-rosewood rounded-xl text-sm font-medium transition">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-champagne-600" aria-hidden="true"></i> Open Google Maps
-                    </a>
+
+                    <div class="invitation-copy">
+                        <p data-i18n="together">Together with their families</p>
+                        <p data-i18n="invitationLine1">request the honour of your presence</p>
+                        <p data-i18n="invitationLine2">as they celebrate their marriage</p>
+                    </div>
+
+                    <div class="names">
+                        <span id="bride-name"></span>
+                        <i>&amp;</i>
+                        <span id="groom-name"></span>
+                    </div>
+
+                    <div class="date-lockup">
+                        <span class="date-rule"></span>
+                        <p><strong id="hero-date-day">18</strong><small><span id="hero-date-month">January</span><br><span id="hero-date-year">2027</span></small></p>
+                        <span class="date-rule"></span>
+                    </div>
+                    <p class="location"><span data-wedding-location></span></p>
+
+                    <div class="hero-actions">
+                        <a href="#schedule" data-i18n="discover">Discover the celebration</a>
+                        <a href="camera.html"><i data-lucide="camera" aria-hidden="true"></i><span data-i18n="guestCameraShort">Guest camera</span></a>
+                    </div>
+                </div>
+            </article>
+            <aside class="hero-photograph" aria-label="The couple">
+                <div class="hero-photo-frame">
+                    <img id="couple-photo" src="assets/photos/pre-wedding/photo-01.jpg" alt="" width="720" height="960" loading="eager" fetchpriority="high">
+                </div>
+                <p>Loeung Sovisal &amp; LY Chhun Y</p>
+            </aside>
+        </section>
+
+        <section id="countdown" class="countdown-section" aria-labelledby="countdown-heading">
+            <div class="ceremonial-date" aria-hidden="true">
+                <span id="ceremonial-month">January</span>
+                <strong id="ceremonial-day">18</strong>
+                <span id="ceremonial-year">2027</span>
+            </div>
+            <div class="countdown-copy">
+                <p class="section-kicker" data-i18n="countdownKicker">One cherished moment awaits</p>
+                <h2 id="countdown-heading" data-i18n="countdownHeading">Counting down to forever</h2>
+                <p class="countdown-location"><span data-wedding-date></span> <b>&bull;</b> <span data-wedding-location></span></p>
+                <div class="countdown-grid" aria-label="Wedding countdown" aria-live="off">
+                    <div><strong id="count-days">00</strong><span>Days</span></div>
+                    <div><strong id="count-hours">00</strong><span>Hours</span></div>
+                    <div><strong id="count-mins">00</strong><span>Minutes</span></div>
+                    <div><strong id="count-secs">00</strong><span>Seconds</span></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Private guest wishes -->
-    <section id="wishes" aria-labelledby="guestbook-heading" class="py-20 bg-white border-t border-champagne-200/50">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <span class="text-xs uppercase tracking-widest text-champagne-600 font-semibold">A private message for the couple</span>
-                <h2 id="guestbook-heading" class="font-serif text-4xl text-rosewood mt-1">Leave a Wish</h2>
-                <p class="text-sm text-rosewood/70 mt-2 max-w-md mx-auto">
-                    Your message is private and will only be visible to the couple. You can update it any time using this invitation link.
-                </p>
+        <section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
+            <header class="gallery-heading">
+                <img class="gallery-kbach" src="assets/khmer/kbach-header.svg" alt="" aria-hidden="true">
+                <p class="section-kicker" data-i18n="galleryKicker">Before the vows</p>
+                <h2 id="gallery-heading" data-i18n="galleryHeading">Our Journey Together</h2>
+                <p data-i18n="gallerySubtitle">A collection of moments leading to our special day.</p>
+            </header>
+            <div class="gallery-grid" role="list" aria-label="Pre-wedding photographs"></div>
+        </section>
+
+        <dialog id="photo-viewer" class="photo-viewer" aria-label="Pre-wedding photograph viewer">
+            <button class="viewer-close" type="button" aria-label="Close photograph viewer"><i data-lucide="x" aria-hidden="true"></i></button>
+            <button class="viewer-prev" type="button" aria-label="Previous photograph"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+            <figure>
+                <img id="viewer-image" src="" alt="" width="1200" height="1500">
+                <figcaption id="viewer-caption"></figcaption>
+            </figure>
+            <button class="viewer-next" type="button" aria-label="Next photograph"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+        </dialog>
+
+        <section id="timeline" class="timeline-section" aria-labelledby="timeline-heading">
+            <header class="section-heading">
+                <p class="section-kicker" data-i18n="timelineKicker">The order of the celebration</p>
+                <h2 id="timeline-heading" data-i18n="timelineHeading">Moments to remember</h2>
+            </header>
+            <div class="timeline-flow">
+                <div class="timeline-spine" aria-hidden="true"></div>
+                <article class="timeline-moment moment-left">
+                    <time id="timeline-welcome-time">Before the ceremony</time>
+                    <details>
+                        <summary><span>01</span><h3 data-i18n="welcomeTitle">A warm welcome</h3><i data-lucide="plus" aria-hidden="true"></i></summary>
+                        <p>Guests arrive and gather for a graceful welcome.</p>
+                    </details>
+                </article>
+                <article class="timeline-moment moment-right">
+                    <time id="timeline-ceremony-time"></time>
+                    <details>
+                        <summary><span>02</span><h3 data-i18n="ceremonyTitle">The ceremony</h3><i data-lucide="plus" aria-hidden="true"></i></summary>
+                        <p>A ceremonial beginning shared with family and loved ones.</p>
+                    </details>
+                </article>
+                <article class="timeline-moment moment-left">
+                    <time>To be announced</time>
+                    <details>
+                        <summary><span>03</span><h3 data-i18n="cocktailTitle">Cocktail hour</h3><i data-lucide="plus" aria-hidden="true"></i></summary>
+                        <p>Reception details will be announced closer to the celebration.</p>
+                    </details>
+                </article>
+                <article class="timeline-moment moment-right">
+                    <time>To be announced</time>
+                    <details>
+                        <summary><span>04</span><h3 data-i18n="dinnerTitle">Dinner &amp; dancing</h3><i data-lucide="plus" aria-hidden="true"></i></summary>
+                        <p>An evening of Cambodian hospitality, music and celebration.</p>
+                    </details>
+                </article>
             </div>
+        </section>
 
-            <div id="wish-form-panel" class="max-w-xl mx-auto bg-champagne-50 p-6 sm:p-8 rounded-3xl border border-champagne-200/80 shadow-sm">
-                <form id="wish-form" class="space-y-4" aria-describedby="wish-form-status">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-rosewood/70 mb-1" for="guest-message">Your wish</label>
-                        <textarea id="guest-message" name="guest-message" rows="5" maxlength="2000" required aria-required="true" disabled placeholder="Write a private message for the couple..." class="w-full px-4 py-3 bg-white border border-champagne-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-champagne-400 resize-y"></textarea>
-                    </div>
-                    <p id="wish-form-status" class="text-sm text-rosewood/80" role="status" aria-live="polite"></p>
-                    <button id="wish-submit-button" type="submit" disabled class="w-full min-h-11 py-3 bg-rosewood hover:bg-champagne-600 text-champagne-50 rounded-xl text-sm font-medium transition shadow-md">
-                        Leave a Wish
+        <section id="schedule" class="venue-section" aria-labelledby="venue-heading">
+            <div class="venue-image" aria-hidden="true">
+                <div class="venue-lantern lantern-one"></div>
+                <div class="venue-lantern lantern-two"></div>
+                <div class="venue-silhouette"></div>
+            </div>
+            <article class="venue-letter">
+                <img src="assets/khmer/kbach-header.svg" alt="" aria-hidden="true">
+                <p class="section-kicker" data-i18n="venueKicker">The celebration venue</p>
+                <h2 id="venue-heading" data-i18n="venueHeading">A gathering in Phnom Penh</h2>
+                <h3 id="venue-name"></h3>
+                <p id="venue-description"></p>
+                <a data-wedding-map target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="map-pin" aria-hidden="true"></i>
+                    <span>Open in Google Maps</span>
+                </a>
+            </article>
+        </section>
+
+        <section id="wishes" class="wishes-section" aria-labelledby="guestbook-heading">
+            <div class="wishes-art" aria-hidden="true">
+                <img src="assets/royal-florals.svg" alt="">
+            </div>
+            <article class="letter-writing">
+                <p class="section-kicker" data-i18n="wishesKicker">A private note for the couple</p>
+                <h2 id="guestbook-heading" data-i18n="wishesHeading">Leave a wish</h2>
+                <p class="letter-intro" data-i18n="wishesIntro">Your message remains private and can be updated anytime through your personal invitation link.</p>
+                <form id="wish-form" aria-describedby="wish-form-status">
+                    <label for="guest-message">Write from the heart</label>
+                    <textarea id="guest-message" name="guest-message" rows="6" maxlength="2000" required disabled placeholder="Dear Loeung Sovisal & LY Chhun Y,"></textarea>
+                    <p id="wish-form-status" role="status" aria-live="polite"></p>
+                    <button id="wish-submit-button" type="submit" disabled>
+                        <span data-i18n="wishSubmit">Send your private wish</span>
+                        <i data-lucide="send" aria-hidden="true"></i>
                     </button>
                 </form>
-            </div>   
-        </div>
-    </section>
+            </article>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="py-12 bg-champagne-100/60 border-t border-champagne-200/80 text-center text-xs text-rosewood/70">
-        <div class="max-w-4xl mx-auto px-4 space-y-3">
-            <p id="footer-couple-names" class="font-cursive text-3xl text-rosewood"></p>
-            <p><span data-wedding-date></span> • <span data-wedding-location></span></p>
-            <p class="text-[11px] text-rosewood/50">Crafted with love for our upcoming wedding celebration.</p>
-        </div>
+    <footer>
+        <img class="footer-monogram" src="assets/branding/sy-monogram.svg" alt="S and Y wedding monogram" width="240" height="140">
+        <div class="footer-ornament" aria-hidden="true"></div>
+        <p id="footer-couple-names" class="footer-names"></p>
+        <p><span id="footer-date">18 January 2027</span> <span>&bull;</span> <span id="footer-location">Phnom Penh, Cambodia</span></p>
     </footer>
-
-    <script>
-        // Wedding configuration
-        const weddingConfig = {
-            brideName: "LY Chhun Y",
-            groomName: "Loeung Sovisal",
-
-            brideFather: "Mr LY Youlong",
-            brideMother: "Mrs Sam Keang",
-
-            groomFather: "H.E. Doung Loeung",
-            groomMother: "H.E. Sean Kimnang",
-
-            weddingDate: "2027-01-18",
-
-            timezone: "Asia/Phnom_Penh",
-
-            city: "Phnom Penh",
-            country: "Cambodia",
-
-            venueName: "Tonle Bassac Restaurant Function Hall",
-
-            ceremonyTime: "3:30 PM",
-
-            googleMapsUrl: "",
-            dressCode: "Formal"
-        };
-
-        const WEDDING_API_URL = 'https://wedding-flower-3107.sovisalloeung11.workers.dev';
-        var guestName = '';
-        let inviteCode = '';
-        let existingWish = false;
-
-        async function weddingApi(path, options = {}) {
-            const response = await fetch(`${WEDDING_API_URL}${path}`, {
-                ...options,
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(options.headers || {})
-                }
-            });
-            let result;
-            try {
-                result = await response.json();
-            } catch (error) {
-                throw new Error(`The invitation service returned an invalid response (${response.status}).`);
-            }
-            if (!response.ok) {
-                throw new Error(result.error || `The invitation service returned ${response.status}.`);
-            }
-            return result;
-        }
-
-        async function initializeGuestIdentity() {
-            const greeting = document.getElementById('guest-greeting');
-            const status = document.getElementById('guest-load-status');
-            const messageInput = document.getElementById('guest-message');
-            const submitButton = document.getElementById('wish-submit-button');
-            inviteCode = new URLSearchParams(window.location.search).get('code') || '';
-            if (!inviteCode) {
-                status.textContent = 'Use your personal invitation link to leave a private wish.';
-                status.classList.remove('hidden');
-                messageInput.disabled = true;
-                submitButton.disabled = true;
-                return;
-            }
-
-            try {
-                const result = await weddingApi(`/api/wishes?code=${encodeURIComponent(inviteCode)}`);
-                guestName = result.guest.name;
-                messageInput.disabled = false;
-                submitButton.disabled = false;
-                existingWish = Boolean(result.wish);
-                greeting.textContent = `Dear ${guestName},`;
-                if (existingWish) {
-                    messageInput.value = result.wish.message;
-                    submitButton.textContent = 'Update Your Wish';
-                    status.textContent = 'You have already left a wish. You can edit and update it below.';
-                    status.classList.remove('hidden');
-                }
-            } catch (error) {
-                console.error('Guest identification failed:', error);
-                status.textContent = error.message || 'We could not verify this invitation link.';
-                status.classList.remove('hidden');
-                messageInput.disabled = true;
-                submitButton.disabled = true;
-            }
-        }
-
-        // Initialize Icons & UI on Load
-        window.addEventListener('DOMContentLoaded', () => {
-            renderWeddingConfig();
-            initializeGuestIdentity();
-            lucide.createIcons();
-            startCountdown();
-            startTimelineReveal();
-            document.getElementById('wish-form').addEventListener('submit', handleWishSubmit);
-            const sectionLinks = document.querySelector('.mobile-section-links');
-            sectionLinks.addEventListener('focusin', event => {
-                const link = event.target.closest('a[href]');
-                if (!link) {
-                    return;
-                }
-
-                const linkBounds = link.getBoundingClientRect();
-                const menuBounds = sectionLinks.getBoundingClientRect();
-                if (linkBounds.right > menuBounds.right) {
-                    sectionLinks.scrollLeft += linkBounds.right - menuBounds.right;
-                } else if (linkBounds.left < menuBounds.left) {
-                    sectionLinks.scrollLeft -= menuBounds.left - linkBounds.left;
-                }
-            });
-        });
-
-        // Wedding date and timezone helpers
-        function parseWeddingDate() {
-            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(weddingConfig.weddingDate);
-            if (!match) {
-                throw new RangeError(`Invalid wedding date: ${weddingConfig.weddingDate}`);
-            }
-
-            const year = Number(match[1]);
-            const month = Number(match[2]);
-            const day = Number(match[3]);
-            const date = new Date(Date.UTC(year, month - 1, day));
-            if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
-                throw new RangeError(`Invalid wedding date: ${weddingConfig.weddingDate}`);
-            }
-
-            return { year, month, day };
-        }
-
-        function formatWeddingDate() {
-            const { year, month, day } = parseWeddingDate();
-            return new Intl.DateTimeFormat('en-US', {
-                timeZone: 'UTC',
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            }).format(new Date(Date.UTC(year, month - 1, day)));
-        }
-
-        function getWeddingDateTime() {
-            const { year, month, day } = parseWeddingDate();
-            const timeMatch = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(weddingConfig.ceremonyTime);
-            if (!timeMatch) {
-                throw new RangeError(`Invalid wedding ceremony time: ${weddingConfig.ceremonyTime}`);
-            }
-
-            const hour12 = Number(timeMatch[1]);
-            let hour = hour12 % 12;
-            const minute = Number(timeMatch[2]);
-            if (hour12 < 1 || hour12 > 12 || minute > 59) {
-                throw new RangeError(`Invalid wedding ceremony time: ${weddingConfig.ceremonyTime}`);
-            }
-            if (timeMatch[3].toUpperCase() === 'PM') {
-                hour += 12;
-            }
-
-            const localTimestamp = Date.UTC(year, month - 1, day, hour, minute);
-            const formatter = new Intl.DateTimeFormat('en-GB', {
-                timeZone: weddingConfig.timezone,
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hourCycle: 'h23'
-            });
-            let timestamp = localTimestamp;
-
-            for (let attempt = 0; attempt < 3; attempt++) {
-                const parts = Object.fromEntries(
-                    formatter.formatToParts(new Date(timestamp))
-                        .filter(part => part.type !== 'literal')
-                        .map(part => [part.type, Number(part.value)])
-                );
-                const representedTimestamp = Date.UTC(
-                    parts.year,
-                    parts.month - 1,
-                    parts.day,
-                    parts.hour,
-                    parts.minute,
-                    parts.second
-                );
-                const correctedTimestamp = timestamp + localTimestamp - representedTimestamp;
-                if (correctedTimestamp === timestamp) {
-                    return timestamp;
-                }
-                timestamp = correctedTimestamp;
-            }
-
-            return timestamp;
-        }
-
-        function renderWeddingConfig() {
-            const coupleNames = `${weddingConfig.brideName} & ${weddingConfig.groomName}`;
-            const location = `${weddingConfig.city}, ${weddingConfig.country}`;
-            const formattedDate = formatWeddingDate();
-            const mapUrl = weddingConfig.googleMapsUrl ||
-                `https://maps.google.com/?q=${encodeURIComponent(`${weddingConfig.venueName}, ${location}`)}`;
-
-            document.title = `${coupleNames} — Our Wedding Day`;
-            document.getElementById('couple-monogram').textContent =
-                `${weddingConfig.brideName.trim()[0]} & ${weddingConfig.groomName.trim()[0]}`;
-            document.getElementById('bride-name').textContent = weddingConfig.brideName;
-            document.getElementById('groom-name').textContent = weddingConfig.groomName;
-            document.getElementById('footer-couple-names').textContent = coupleNames;
-            const brideHosts = document.getElementById('bride-hosts');
-            const groomHosts = document.getElementById('groom-hosts');
-            brideHosts.replaceChildren();
-            groomHosts.replaceChildren();
-            [weddingConfig.brideFather, weddingConfig.brideMother].forEach(name => {
-                const host = document.createElement('p');
-                host.className = 'font-serif text-base sm:text-lg md:text-xl text-rosewood';
-                host.textContent = name;
-                brideHosts.appendChild(host);
-            });
-            [weddingConfig.groomFather, weddingConfig.groomMother].forEach(name => {
-                const host = document.createElement('p');
-                host.className = 'font-serif text-base sm:text-lg md:text-xl text-rosewood';
-                host.textContent = name;
-                groomHosts.appendChild(host);
-            });
-            document.getElementById('couple-photo').alt = coupleNames;
-            document.getElementById('couple-photo').onerror = function () {
-                this.src = `https://placehold.co/800x1000/E7E3D1/174431?text=${encodeURIComponent(coupleNames)}`;
-            };
-
-            document.querySelectorAll('[data-wedding-date]').forEach(element => {
-                element.textContent = formattedDate;
-            });
-            document.querySelectorAll('[data-wedding-location]').forEach(element => {
-                element.textContent = location;
-            });
-            document.querySelectorAll('[data-wedding-map]').forEach(link => {
-                link.href = mapUrl;
-            });
-
-            document.getElementById('timeline-welcome-time').textContent = 'Before the ceremony';
-            document.getElementById('timeline-ceremony-time').textContent = weddingConfig.ceremonyTime;
-            document.getElementById('venue-name').textContent = weddingConfig.venueName;
-            document.getElementById('venue-description').textContent =
-                `The ceremony will be hosted at ${weddingConfig.venueName} in ${location}.`;
-        }
-
-        // Countdown
-        function startCountdown() {
-            const weddingDate = getWeddingDateTime();
-
-            function update() {
-                const now = new Date().getTime();
-                const distance = weddingDate - now;
-
-                if (distance < 0) {
-                    document.getElementById('count-days').innerText = "00";
-                    document.getElementById('count-hours').innerText = "00";
-                    document.getElementById('count-mins').innerText = "00";
-                    document.getElementById('count-secs').innerText = "00";
-                    return;
-                }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                document.getElementById('count-days').innerText = days.toString().padStart(2, '0');
-                document.getElementById('count-hours').innerText = hours.toString().padStart(2, '0');
-                document.getElementById('count-mins').innerText = minutes.toString().padStart(2, '0');
-                document.getElementById('count-secs').innerText = seconds.toString().padStart(2, '0');
-            }
-
-            update();
-            setInterval(update, 1000);
-        }
-
-        // Timeline
-        function startTimelineReveal() {
-            const items = document.querySelectorAll('.timeline-item');
-            if (!('IntersectionObserver' in window)) {
-                items.forEach(item => item.classList.add('is-visible'));
-                return;
-            }
-
-            const observer = new IntersectionObserver((entries, timelineObserver) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        timelineObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            items.forEach((item, index) => {
-                item.style.transitionDelay = `${index * 100}ms`;
-                observer.observe(item);
-            });
-        }
-
-        async function handleWishSubmit(e) {
-            e.preventDefault();
-            const messageInput = document.getElementById('guest-message');
-            const formStatus = document.getElementById('wish-form-status');
-            messageInput.setCustomValidity(messageInput.value.trim() ? '' : 'Please enter a message.');
-            if (!messageInput.checkValidity()) {
-                messageInput.reportValidity();
-                return;
-            }
-            const submitButton = document.getElementById('wish-submit-button');
-            const wasExistingWish = existingWish;
-            submitButton.disabled = true;
-            try {
-                await weddingApi('/api/wishes', {
-                    method: 'POST',
-                    body: JSON.stringify({ code: inviteCode, message: messageInput.value.trim() })
-                });
-                existingWish = true;
-                submitButton.textContent = 'Update Your Wish';
-                formStatus.textContent = wasExistingWish
-                    ? 'Your private wish has been saved. You can update it any time.'
-                    : 'Your private wish has been saved.';
-            } catch (error) {
-                formStatus.textContent = error.message || 'Your wish could not be saved. Please try again.';
-            } finally {
-                submitButton.disabled = false;
-            }
-        }
-
-    </script>
+    <div class="language-switcher" role="group" aria-label="Language selector">
+        <button type="button" data-language="km" aria-label="Switch to Khmer"><span class="language-country" aria-hidden="true">KH</span></button>
+        <button type="button" data-language="en" aria-label="Switch to English" class="selected"><span class="language-country" aria-hidden="true">EN</span></button>
+    </div>
 </body>
 </html>
