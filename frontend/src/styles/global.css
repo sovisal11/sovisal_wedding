@@ -1,0 +1,87 @@
+@font-face {
+  font-family: "Khmer OS Siemreap";
+  src: url("/assets/fonts/KhmerOS_siemreap.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Khmer OS Muol Light";
+  src: url("/assets/fonts/KhmerOS_muollight.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --color-ink: #3f4638;
+  --color-ink-muted: rgba(63, 70, 56, 0.78);
+  --color-paper-light: #fbf8f1;
+  --color-paper: #f4efe6;
+  --color-olive: #7c8a63;
+  --color-olive-dark: #556046;
+  --color-backdrop: #252924;
+  --font-body: "Nokora", "Khmer OS Siemreap", sans-serif;
+  --font-heading: "Kdam Thmor Pro", "Nokora", sans-serif;
+  --font-kicker: "Moulpali", "Khmer OS Muol Light", serif;
+  --font-ui: "Nokora", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  background: #f8f7f0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@keyframes shine-text {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -50% center;
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift, 28px), 95vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
