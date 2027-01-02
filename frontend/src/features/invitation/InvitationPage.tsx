@@ -295,7 +295,7 @@ export function InvitationPage() {
         <div className="sc-cover__center">
           <div className="sc-greet-pill">
             {guestName
-              ? `Dear ${guestName}`
+              ? `សូមគោរពអញ្ជើញ ${guestName}`
               : language === 'km'
                 ? 'សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស'
                 : 'Dear Honored Guest'}
