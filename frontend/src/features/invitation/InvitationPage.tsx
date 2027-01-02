@@ -31,6 +31,15 @@ const GALLERY_PHOTOS = Array.from({ length: 6 }, (_, i) => {
   return `/assets/photos/pre-wedding/photo-${num}.jpg`;
 });
 
+const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+const toKhmerNum = (val: number | string) =>
+  String(val).replace(/\d/g, (d) => KHMER_DIGITS[Number(d)] ?? d);
+
+const KHMER_MONTHS = [
+  'មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា',
+  'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ',
+];
+
 export function InvitationPage() {
   const { language, setLanguage, copy } = useLanguage();
   const [searchParams] = useSearchParams();
@@ -58,8 +67,21 @@ export function InvitationPage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
 
-  const ceremonyAt = settings?.ceremony_at || '2027-01-18T06:00:00+07:00';
+  const ceremonyAt = settings?.ceremony_at || '2027-01-18T17:00:00+07:00';
   const countdown = useWeddingCountdown(ceremonyAt);
+
+  const calendarMeta = (() => {
+    const parsed = new Date(ceremonyAt);
+    const d = Number.isNaN(parsed.getTime()) ? new Date('2027-01-18T17:00:00+07:00') : parsed;
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    const activeDay = d.getDate();
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const titleKm = `ខែ${KHMER_MONTHS[month]} ឆ្នាំ${toKhmerNum(year)}`;
+    const titleEn = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(d);
+    return { year, month, activeDay, firstWeekday, daysInMonth, titleKm, titleEn };
+  })();
 
   useEffect(() => {
     document.body.classList.toggle('loading', !coverOpen);
@@ -100,9 +122,9 @@ export function InvitationPage() {
       });
   }, [inviteCode, copy.wishes.personalLink, copy.wishes.existing, copy.wishes.error]);
 
-  // Scroll-driven parallax scene & bottom nav tracking
+  // Scroll-driven parallax scene & bottom nav tracking (#blessing on top of #invite)
   useEffect(() => {
-    const sections = ['invite', 'blessing', 'day', 'place', 'rsvp']
+    const sections = ['blessing', 'invite', 'couple', 'day', 'place', 'program', 'apology', 'rsvp']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
     if (!sections.length) return;
@@ -112,13 +134,13 @@ export function InvitationPage() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const idx = sections.findIndex((s) => s.id === entry.target.id);
-          if (idx >= 0) setActiveScene(idx);
-          if (['invite', 'day', 'place', 'rsvp'].includes(entry.target.id)) {
+          if (idx >= 0) setActiveScene(idx % SCENE_BACKDROPS.length);
+          if (['blessing', 'invite', 'day', 'place', 'program', 'rsvp'].includes(entry.target.id)) {
             setActiveNav(entry.target.id);
           }
         });
       },
-      { threshold: 0.45 },
+      { threshold: 0.38 },
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
@@ -132,18 +154,18 @@ export function InvitationPage() {
     language === 'km'
       ? settings?.bride_name_km || copy.names.bride
       : settings?.bride_name_en || copy.names.bride;
-  const groomParents =
-    language === 'km'
-      ? `${settings?.groom_father_km || 'ឯកឧត្តម ដូង លឿង'} & ${settings?.groom_mother_km || 'លោកជំទាវ ស៊ាន គីមណាង'}`
-      : `${settings?.groom_father_en || copy.names.groomFather} & ${settings?.groom_mother_en || copy.names.groomMother}`;
-  const brideParents =
-    language === 'km'
-      ? `${settings?.bride_father_km || 'លោក លី យូឡុង'} & ${settings?.bride_mother_km || 'លោកស្រី សំ គាង'}`
-      : `${settings?.bride_father_en || copy.names.brideFather} & ${settings?.bride_mother_en || copy.names.brideMother}`;
+  const groomFather =
+    language === 'km' ? settings?.groom_father_km || 'ឯកឧត្តម ដួង លឿង' : settings?.groom_father_en || copy.names.groomFather;
+  const groomMother =
+    language === 'km' ? settings?.groom_mother_km || 'លោកជំទាវ ស៊ាន គីមណាង' : settings?.groom_mother_en || copy.names.groomMother;
+  const brideFather =
+    language === 'km' ? settings?.bride_father_km || 'លោក លី យូឡុង' : settings?.bride_father_en || copy.names.brideFather;
+  const brideMother =
+    language === 'km' ? settings?.bride_mother_km || 'លោកស្រី សំ គាង' : settings?.bride_mother_en || copy.names.brideMother;
   const venueName =
     language === 'km'
       ? settings?.venue_name_km || 'ភោជនីយដ្ឋាន ទន្លេបាសាក់ ២'
-      : settings?.venue_name_en || 'Tonle Bassac Restaurant Function Hall';
+      : settings?.venue_name_en || 'Tonle Bassac II';
   const mapsUrl =
     settings?.google_maps_url || 'https://maps.app.goo.gl/Evz8sde4L2s1Bg7U9?g_st=ic';
 
@@ -217,11 +239,26 @@ export function InvitationPage() {
     }
   }
 
-  const defaultTimeline = [
-    { time: '6:30 am', label: copy.timeline.welcomeTitle },
-    { time: '8:10 am', label: copy.timeline.ceremonyTitle },
-    { time: '12:00 pm', label: copy.timeline.dinnerTitle },
-  ];
+  const defaultTimeline =
+    language === 'km'
+      ? [
+          { time: '០៦:៣០ ព្រឹក', label: 'ជួបជុំភ្ញៀវកិត្តិយស ដើម្បីរៀបចំពិធីហែជំនូន' },
+          { time: '០៧:០០ ព្រឹក', label: 'ពិធីហែជំនូន ជូនផ្កាស្លា និយាយជើងការ' },
+          { time: '០៨:០០ ព្រឹក', label: 'ពិធីបំពាក់ចិញ្ចៀន និងពិសាស្លា' },
+          { time: '០៩:០០ ព្រឹក', label: 'សូត្រមន្តចម្រើនព្រះបរិត្ត' },
+          { time: '១០:០០ ព្រឹក', label: 'ពិធីកាត់សក់បង្កក់សិរី' },
+          { time: '១១:១៥ ព្រឹក', label: 'បើកវាំងនន បង្វិលពពិល ផ្ទឹមចងដៃ' },
+          { time: '០៥:០០ ល្ងាច', label: 'អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារ ពេលល្ងាច' },
+        ]
+      : [
+          { time: '6:30 am', label: 'Guests gathering for the procession' },
+          { time: '7:00 am', label: 'Groom procession & offering ceremony' },
+          { time: '8:00 am', label: 'Ring exchange & traditional blessing' },
+          { time: '9:00 am', label: 'Monk chanting & blessing' },
+          { time: '10:00 am', label: 'Hair cutting ceremony' },
+          { time: '11:15 am', label: 'Curtain opening, Popil & wrist-tying' },
+          { time: '5:00 pm', label: 'Wedding dinner reception at Tonle Bassac II' },
+        ];
   const timelineRows =
     schedule.length > 0
       ? schedule.map((s) => ({
@@ -323,12 +360,27 @@ export function InvitationPage() {
         ))}
       </div>
 
+      {/* Gold Corner Ornaments (assets/kbach) */}
+      <img className="jc-corner jc-corner--tl" src="/assets/kbach/01-corner-top-left.png" alt="" aria-hidden="true" />
+      <img className="jc-corner jc-corner--tr" src="/assets/kbach/02-corner-top-right.png" alt="" aria-hidden="true" />
+      <img className="jc-corner jc-corner--bl" src="/assets/kbach/03-corner-bottom-left.png" alt="" aria-hidden="true" />
+      <img className="jc-corner jc-corner--br" src="/assets/kbach/04-corner-bottom-right.png" alt="" aria-hidden="true" />
+
       {/* Centered Foreground Column (sc-main) */}
       <main className="sc-main">
-        {/* Scene 1: Hero */}
-        <section id="invite" className="jc-section">
+        {/* Scene 1 (Top): Parents, Formal Invitation & Alignment (#blessing) */}
+        
+
+        {/* Scene 2 (Below #blessing): Couple Hero (#invite) */}
+        <section id="invite" className="jc-section jc-hero-section">
+          <img
+            className="jc-ornament-crest"
+            src="/assets/kbach/07-crest.png"
+            alt=""
+            aria-hidden="true"
+          />
           <p className="jc-kicker">
-            {language === 'km' ? 'សិរីមង្គលអាពាហ៍ពិពាហ៍' : 'OUR WEDDING MORNING'}
+            {language === 'km' ? 'សិរីមង្គលអាពាហ៍ពិពាហ៍' : 'OUR WEDDING CELEBRATION'}
           </p>
           <h1 className="jc-name-display">
             {groomName}
@@ -337,55 +389,215 @@ export function InvitationPage() {
             <br />
             {brideName}
           </h1>
-          <p className="jc-body" style={{ marginTop: 18, fontWeight: 500 }}>
-            {language === 'km' ? 'ថ្ងៃចន្ទ ទី១៨ ខែមករា ឆ្នាំ២០២៧' : 'Monday, 18 January 2027'}
-          </p>
-        </section>
 
-        {/* Scene 2: Parents & Blessing */}
-        <section id="blessing" className="jc-section">
+          <p className="jc-body" style={{ marginTop: 18, fontWeight: 500 }}>
+            {language === 'km'
+              ? 'ថ្ងៃចន្ទ ទី១៨ ខែមករា ឆ្នាំ២០២៧ · ម៉ោង ៥:០០ ល្ងាច'
+              : 'Monday, 18 January 2027 · 5:00 PM'}
+          </p>
+
+          {/* Dynamic Guest Name Box using Kbach element */}
+          <div className="jc-guest-dynamic-box">
+            <img
+              className="jc-guest-dynamic-box__ornament"
+              src="/assets/kbach/10-medallion.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <p className="jc-guest-dynamic-box__label">
+              {language === 'km' ? 'សូមគោរពអញ្ជើញ' : 'Cordially Inviting'}
+            </p>
+            <p className="jc-guest-dynamic-box__name">
+              {guestName || (language === 'km' ? 'ភ្ញៀវកិត្តិយស' : 'Honored Guest')}
+            </p>
+          </div>
           <img
-            className="jc-ornament"
-            src="/assets/khmer/kbach-floral.svg"
+            className="jc-ornament-divider"
+            src="/assets/kbach/17-divider-bottom.png"
             alt=""
             aria-hidden="true"
           />
-          <p className="jc-kicker">{copy.hero.together}</p>
-          <h2 className="jc-heading">
-            {language === 'km'
-              ? 'សូមគោរពអញ្ជើញជាភ្ញៀវកិត្តិយស'
-              : 'The lamps are lit, the celebration awaits'}
-          </h2>
+        </section>
 
-          <div className="jc-parents-grid">
-            <div>
-              <p className="jc-parents-label">{copy.hero.groomParents}</p>
-              <p className="jc-parents-names">{groomParents}</p>
-            </div>
-            <div>
-              <p className="jc-parents-label">{copy.hero.brideParents}</p>
-              <p className="jc-parents-names">{brideParents}</p>
-            </div>
-          </div>
+        <section id="blessing" className="jc-section">
+          <article className="jc-apology-card">
+            <img
+              className="jc-ornament"
+              src="/assets/kbach/08-lotus.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <p className="jc-kicker" style={{ fontSize: 22}}>
+              {language === 'km' ? 'សិរីមង្គលអាពាហ៍ពិពាហ៍' : copy.hero.together}
+            </p>
+            <h2 className="jc-heading" style={{ fontSize: 17}}>
+              {language === 'km' ? 'យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ' : 'Cordially Inviting You'}
+            </h2>
 
-          <p className="jc-body">
-            {language === 'km'
-              ? 'សូមគោរពអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តីក្នុងថ្ងៃមង្គលការរបស់យើងខ្ញុំទាំងពីរ។'
-              : 'Be with us as two families become one in love, blessing, and celebration.'}
-          </p>
+            {/* <div className="jc-parents-grid">
+              <div>
+                <p className="jc-parents-label">{copy.hero.groomParents}</p>
+                <p className="jc-parents-names">
+                  <span style={{ display: 'block' }}>{groomFather}</span>
+                  <span style={{ display: 'block' }}>{groomMother}</span>
+                </p>
+              </div>
+              <div>
+                <p className="jc-parents-label">{copy.hero.brideParents}</p>
+                <p className="jc-parents-names">
+                  <span style={{ display: 'block' }}>{brideFather}</span>
+                  <span style={{ display: 'block' }}>{brideMother}</span>
+                </p>
+              </div>
+            </div> */}
+
+            <p className="jc-body" style={{ margin: '0 auto' }}>
+              {language === 'km'
+                ? 'ឯកឧត្តម លោកជំទាវ លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា និងប្រិយមិត្តអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យសិរីសួស្តីជ័យមង្គលក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំ'
+                : 'Request the honour of your presence to share in the blessings and celebration of the marriage of our son and daughter'}
+            </p>
+
+            {/* <p className="jc-body" style={{ margin: '14px auto 0', color: 'var(--gold)', fontWeight: 600 }}>
+              {language === 'km'
+                ? 'កូនប្រុសនាម លឿង សុវិសាល ជាគូនឹង កូនស្រីនាម លី ឈុនអ៊ី'
+                : 'Loeung Sovisal & Ly Chhun Y'}
+            </p> */}
+
+            <p className="jc-body" style={{ margin: '12px auto 0', fontSize: 15 }}>
+              {language === 'km'
+                ? 'ដែលនឹងពិសាភោជនាហារនៅ ថ្ងៃចន្ទ ទី១៨ ខែមករា ឆ្នាំ២០២៧ ត្រូវនឹងថ្ងៃ ១១កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០ វេលាម៉ោង ៥:០០ ល្ងាច ស្ថិតនៅ ភោជនីយដ្ឋាន ទន្លេបាសាក់ ២ ដោយមេត្រីភាព។ សូមអរគុណ!'
+                : 'Which will be held on Monday 18th January 2027 at 5:00 PM at Tonle Bassac II. Thank you!'}
+            </p>
+
+            {/* <div className="jc-formal-en">
+              <div>H.E. DOUNG LOEUNG &amp; L.C.T. SEAN KIMNANG</div>
+              <div>MR. LY YOULONG &amp; MRS. SAM KEANG</div>
+            </div> */}
+            <img
+              className="jc-ornament-divider"
+              src="/assets/kbach/14-divider-large.png"
+              alt=""
+              aria-hidden="true"
+            />
+          </article>
+        </section>
+
+        {/* Scene 2.5: The Couple Arch Portraits (គូស្វាមីភរិយា) */}
+        <section id="couple" className="jc-section">
+          <article className="jc-apology-card">
+            <h2 className="jc-heading" style={{ marginBottom: 8 }}>
+              {language === 'km' ? 'គូស្វាមីភរិយា' : 'The Couple'}
+            </h2>
+            <div className="jc-couple-row">
+              <figure className="jc-couple-figure">
+                <div className="jc-couple-arch-wrap">
+                  <img
+                    className="jc-couple-arch-img"
+                    src="/assets/photos/pre-wedding/photo-02.jpg"
+                    alt={groomName}
+                    loading="lazy"
+                  />
+                  <span className="jc-couple-arch-inset" aria-hidden="true" />
+                </div>
+                <figcaption className="jc-couple-caption">
+                  <h3 className="jc-couple-name">{groomName}</h3>
+                  <div className="jc-couple-parents-wrap">
+                    <p className="jc-couple-role">
+                      {language === 'km' ? 'ជាកូនប្រុសរបស់' : 'Son of'}
+                    </p>
+                    <p className="jc-couple-parents">
+                      {groomFather} {language === 'km' ? 'និង' : '&'} {groomMother}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+
+              <span className="jc-couple-divider" aria-hidden="true" />
+
+              <figure className="jc-couple-figure">
+                <div className="jc-couple-arch-wrap">
+                  <img
+                    className="jc-couple-arch-img"
+                    src="/assets/photos/pre-wedding/photo-03.jpg"
+                    alt={brideName}
+                    loading="lazy"
+                  />
+                  <span className="jc-couple-arch-inset" aria-hidden="true" />
+                </div>
+                <figcaption className="jc-couple-caption">
+                  <h3 className="jc-couple-name">{brideName}</h3>
+                  <div className="jc-couple-parents-wrap">
+                    <p className="jc-couple-role">
+                      {language === 'km' ? 'ជាកូនស្រីរបស់' : 'Daughter of'}
+                    </p>
+                    <p className="jc-couple-parents">
+                      {brideFather} {language === 'km' ? 'និង' : '&'} {brideMother}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
         </section>
 
         {/* Scene 3: The Day & Countdown */}
         <section id="day" className="jc-section">
           <p className="jc-kicker">{copy.countdown.kicker}</p>
           <h2 className="jc-heading">{copy.countdown.heading}</h2>
-          <div className="jc-giant-day">{copy.countdown.day}</div>
+          <div className="jc-giant-day">
+            {language === 'km' ? toKhmerNum(calendarMeta.activeDay) : calendarMeta.activeDay}
+          </div>
           <p className="jc-body" style={{ fontWeight: 600 }}>
-            {copy.countdown.month} {copy.countdown.year}
+            {language === 'km' ? calendarMeta.titleKm : calendarMeta.titleEn}
           </p>
           <p className="jc-body" style={{ fontSize: 15 }}>
-            {language === 'km' ? 'ម៉ោង ៦:០០ ព្រឹក - ៩:០០ យប់' : '6:00 am – 9:00 pm'}
+            {language === 'km' ? 'វេលាម៉ោង ៥:០០ ល្ងាច' : '5:00 pm · Tonle Bassac II'}
           </p>
+
+          {/* Dynamic Monthly Calendar */}
+          <div className="jc-calendar-card">
+            <p className="jc-calendar-title">
+              {language === 'km' ? calendarMeta.titleKm : calendarMeta.titleEn}
+            </p>
+            <span className="jc-calendar-rule" aria-hidden="true" />
+            <div className="jc-calendar-grid" aria-hidden="true">
+              {(language === 'km'
+                ? ['អា', 'ច', 'អ', 'ព', 'ព្រ', 'សុ', 'ស']
+                : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+              ).map((wd, idx) => (
+                <span
+                  key={wd}
+                  className={`jc-calendar-weekday ${idx === 0 ? 'jc-calendar-weekday--sun' : ''}`}
+                >
+                  {wd}
+                </span>
+              ))}
+              {Array.from({ length: calendarMeta.firstWeekday }).map((_, i) => (
+                <span key={`empty-${i}`} />
+              ))}
+              {Array.from({ length: calendarMeta.daysInMonth }, (_, i) => i + 1).map((dayNum) => {
+                const label = language === 'km' ? toKhmerNum(dayNum) : String(dayNum);
+                const isWedding = dayNum === calendarMeta.activeDay;
+                return (
+                  <span key={dayNum} className="jc-calendar-cell">
+                    {isWedding ? (
+                      <span className="jc-calendar-heart-wrap">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="jc-calendar-heart-ping">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="jc-calendar-heart-solid">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        <span className="jc-calendar-heart-num">{label}</span>
+                      </span>
+                    ) : (
+                      <span className="jc-calendar-day">{label}</span>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
 
           <div className="jc-countdown" aria-label="Wedding countdown">
             <div className="jc-countdown__cell">
@@ -440,7 +652,7 @@ export function InvitationPage() {
           </div>
         </section>
 
-        {/* Scene 4: Venue, Map & Schedule */}
+        {/* Scene 4: Venue & Map */}
         <section id="place" className="jc-section">
           <p className="jc-kicker">{copy.venue.kicker}</p>
           <h2 className="jc-heading">{venueName}</h2>
@@ -461,6 +673,22 @@ export function InvitationPage() {
             </a>
           </div>
 
+          <p className="jc-body" style={{ fontSize: 14, color: 'var(--gold)' }}>
+            {language === 'km'
+              ? 'សម្លៀកបំពាក់៖ សូត្រពណ៌ប៊ឺហ្គិនឌី ម៉ារូន មាស ឬស្វាយ'
+              : 'Dress code: Silk in burgundy, maroon, gold or purple'}
+          </p>
+        </section>
+
+        {/* Scene 5: Full Ceremony Program (#program) */}
+        <section id="program" className="jc-section">
+          <p className="jc-kicker">
+            {language === 'km' ? 'ថ្ងៃចន្ទ ទី១៨ ខែមករា ឆ្នាំ២០២៧' : 'Monday, 18 January 2027'}
+          </p>
+          <h2 className="jc-heading">
+            {language === 'km' ? 'កម្មវិធីអាពាហ៍ពិពាហ៍' : 'Ceremony Program'}
+          </h2>
+
           <div className="jc-schedule-list">
             {timelineRows.map((row, idx) => (
               <div key={`${row.time}-${idx}`} className="jc-schedule-row">
@@ -471,12 +699,31 @@ export function InvitationPage() {
               </div>
             ))}
           </div>
+        </section>
 
-          <p className="jc-body" style={{ fontSize: 14, color: 'var(--gold)' }}>
-            {language === 'km'
-              ? 'សម្លៀកបំពាក់៖ សូត្រពណ៌ប៊ឺហ្គិនឌី ម៉ារូន មាស ឬស្វាយ'
-              : 'Dress code: Silk in burgundy, maroon, gold or purple'}
-          </p>
+        {/* Scene 6: Apology & Gratitude (#apology) */}
+        <section id="apology" className="jc-section">
+          <article className="jc-apology-card">
+            <p className="jc-kicker">
+              {language === 'km' ? 'សេចក្តីសូមអភ័យទោស' : 'Humble Apology'}
+            </p>
+            <p className="jc-body" style={{ fontSize: 15 }}>
+              {language === 'km'
+                ? 'យើងខ្ញុំជាមាតា បិតា កូនប្រុស កូនស្រី សូមមេត្តាអធ្យាស្រ័យ និងអភ័យទោសពីសំណាក់សម្តេច ឯកឧត្តម លោកអ្នកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា និងភ្ញៀវកិត្តិយសទាំងអស់ដោយយើងខ្ញុំពុំបានគោរពជូនលិខិតអញ្ជើញដោយផ្ទាល់។ យើងខ្ញុំសង្ឃឹមថាភ្ញៀវកិត្តិយសទាំងអស់នឹងអញ្ជើញចូលរួមក្នុងកម្មវិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំជាក់ជាមិនខាន។'
+                : 'We humbly ask for your kind understanding if we were unable to deliver this invitation in person, and sincerely hope you will honor us with your presence.'}
+            </p>
+
+            <div className="jc-divider" />
+
+            <p className="jc-kicker">
+              {language === 'km' ? 'សេចក្តីថ្លែងអំណរគុណ' : 'Deepest Gratitude'}
+            </p>
+            <p className="jc-body" style={{ fontSize: 15 }}>
+              {language === 'km'
+                ? 'យើងខ្ញុំជាមាតា បិតា កូនប្រុស កូនស្រី សូមគោរពថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះការអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយសក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំ។ សូមជូនពរដល់ភ្ញៀវកិត្តិយសទាំងអស់សូមប្រកបតែសុខភាពល្អ មានជ័យជំនះគ្រប់ភារកិច្ច និងមានសុភមង្គលក្នុងក្រុមគ្រួសារជានិច្ចនិរន្តរ៍។'
+                : 'With heartfelt gratitude for your presence and blessings, we wish you good health, success, and eternal happiness for your family.'}
+            </p>
+          </article>
         </section>
 
         {/* Scene 5: Wishes, Gallery & Closing */}
@@ -521,8 +768,16 @@ export function InvitationPage() {
 
           <div className="jc-divider" />
 
-          <p className="jc-name-display" style={{ fontSize: '2.2rem' }}>
-            {groomName} <span className="jc-amp">&amp;</span> {brideName}
+          <img
+            className="jc-ornament-mandala"
+            src="/assets/kbach/05-mandala-large.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <p className="jc-name-display" style={{ fontSize: 'clamp(1.65rem, 6vw, 2.3rem)' }}>
+            <span style={{ whiteSpace: 'nowrap' }}>{groomName}</span>{' '}
+            <span className="jc-amp">&amp;</span>{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>{brideName}</span>
           </p>
           <p style={{ marginTop: 12, fontSize: 12 }}>
             <Link to="/dashboard" style={{ color: 'var(--gold)', textDecoration: 'underline' }}>
@@ -547,6 +802,10 @@ export function InvitationPage() {
             <a href="#place" className={activeNav === 'place' ? 'is-active' : ''}>
               <MapPin size={14} aria-hidden="true" />
               <span>{language === 'km' ? 'ទីតាំង' : 'Map'}</span>
+            </a>
+            <a href="#program" className={activeNav === 'program' ? 'is-active' : ''}>
+              <Calendar size={14} aria-hidden="true" />
+              <span>{language === 'km' ? 'កម្មវិធី' : 'Program'}</span>
             </a>
             <a href="#rsvp" className={activeNav === 'rsvp' ? 'is-active' : ''}>
               <Send size={14} aria-hidden="true" />

@@ -303,10 +303,10 @@ html[lang="km"] [data-design="jasmine-court"] .jc-heading {
   z-index: 2;
   width: min(100%, clamp(320px, 88vw, 780px));
   margin: 0 auto;
-  padding: clamp(14svh, 22svh, 26svh) clamp(16px, 4vw, 40px) clamp(18svh, 22svh, 24svh);
+  padding: clamp(48px, 8svh, 88px) clamp(16px, 4vw, 40px) clamp(120px, 18svh, 180px);
   display: flex;
   flex-direction: column;
-  gap: clamp(110px, 22svh, 230px);
+  gap: clamp(88px, 16svh, 160px);
   text-align: center;
 }
 
@@ -316,6 +316,49 @@ html[lang="km"] [data-design="jasmine-court"] .jc-heading {
   flex-direction: column;
   align-items: center;
   text-shadow: var(--night-shadow);
+}
+
+.jc-hero-section {
+  min-height: 78svh;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 36px);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at center, rgba(44, 16, 28, 0.62) 0%, rgba(44, 16, 28, 0.25) 65%, transparent 100%);
+}
+
+/* Fixed Gold Corner Ornaments */
+.jc-corner {
+  position: fixed;
+  z-index: 1;
+  width: clamp(54px, 11vw, 128px);
+  height: auto;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.jc-corner--tl { top: 10px; left: 10px; }
+.jc-corner--tr { top: 10px; right: 10px; }
+.jc-corner--bl { bottom: 64px; left: 10px; }
+.jc-corner--br { bottom: 64px; right: 10px; }
+
+.jc-ornament-crest {
+  width: min(220px, 58vw);
+  height: auto;
+  margin-bottom: 12px;
+  opacity: 0.92;
+}
+
+.jc-ornament-divider {
+  width: min(280px, 72vw);
+  height: auto;
+  margin: 18px auto 0;
+  opacity: 0.88;
+}
+
+.jc-ornament-mandala {
+  width: clamp(86px, 16vw, 124px);
+  height: auto;
+  margin: 0 auto 12px;
+  opacity: 0.82;
 }
 
 .jc-kicker {
@@ -508,17 +551,42 @@ html[lang="km"] [data-design="jasmine-court"] .jc-heading {
 
 .jc-schedule-row {
   display: grid;
-  grid-template-columns: minmax(76px, 96px) 1fr;
-  gap: clamp(8px, 2vw, 16px);
+  grid-template-columns: auto 1fr;
+  gap: 8px clamp(10px, 2.5vw, 18px);
   align-items: baseline;
+}
+
+.jc-apology-card {
+  width: 100%;
+  max-width: min(100%, 620px);
+  padding: clamp(12px, 2.5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(66, 18, 29, 0.42), rgba(59, 31, 58, 0.45));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px rgba(14, 5, 10, 0.38);
+}
+
+.jc-formal-en {
+  margin-top: 18px;
+  font-family: "Cinzel", serif;
+  font-size: clamp(12px, 1.8vw, 14px);
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+  color: var(--gold);
 }
 
 .jc-schedule-row time {
   font-family: var(--num-font);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  font-size: clamp(14px, 1.8vw, 16px);
+  font-size: clamp(13px, 1.8vw, 16px);
   color: var(--gold);
+  white-space: nowrap;
 }
 
 .jc-divider {
@@ -526,6 +594,276 @@ html[lang="km"] [data-design="jasmine-court"] .jc-heading {
   height: 1px;
   background: var(--foil-line);
   margin: clamp(20px, 3.5vh, 32px) auto;
+}
+
+/* Cloned Couple Arch-Portrait Section (គូស្វាមីភរិយា) */
+.jc-couple-row {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.jc-couple-figure {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.jc-couple-arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 14rem;
+  margin: 0 auto;
+}
+
+.jc-couple-arch-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 999px 999px 16px 16px;
+  border: 1px solid rgba(217, 182, 108, 0.55);
+  box-shadow: 0 14px 36px rgba(14, 5, 10, 0.45);
+}
+
+.jc-couple-arch-inset {
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px 999px 12px 12px;
+  border: 1px solid rgba(243, 232, 214, 0.3);
+  pointer-events: none;
+}
+
+.jc-couple-caption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 19rem;
+  margin: 18px auto 0;
+}
+
+.jc-couple-name {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: clamp(1.45rem, 5.5vw, 1.85rem);
+  line-height: 1.7;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+html[lang="km"] .jc-couple-name {
+  font-family: "Khmer OS Muol Light", var(--name-font);
+}
+
+.jc-couple-parents-wrap {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.jc-couple-role {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--gold);
+}
+
+.jc-couple-parents {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--panel-soft);
+}
+
+.jc-couple-divider {
+  display: none;
+}
+
+/* Dynamic Guest Name Box (#invite) */
+.jc-guest-dynamic-box {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 18px auto 4px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 182, 108, 0.62);
+  background: linear-gradient(155deg, rgba(66, 18, 29, 0.62), rgba(59, 31, 58, 0.66));
+  box-shadow: inset 0 0 0 3px rgba(217, 182, 108, 0.14), 0 12px 28px rgba(14, 5, 10, 0.45);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.jc-guest-dynamic-box__ornament {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.jc-guest-dynamic-box__label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.jc-guest-dynamic-box__name {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Dynamic Monthly Calendar Card (#day) */
+.jc-calendar-card {
+  width: 100%;
+  max-width: 340px;
+  margin: 22px auto 4px;
+  padding: 18px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(66, 18, 29, 0.48), rgba(59, 31, 58, 0.52));
+  box-shadow: 0 14px 36px rgba(14, 5, 10, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 640px) {
+  .jc-calendar-card {
+    padding: 20px;
+  }
+}
+
+.jc-calendar-title {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--gold);
+}
+
+.jc-calendar-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 8px auto 0;
+  background: var(--line);
+}
+
+.jc-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 6px;
+  margin-top: 16px;
+}
+
+.jc-calendar-weekday {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--panel-soft);
+  opacity: 0.72;
+}
+
+.jc-calendar-weekday--sun {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.jc-calendar-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jc-calendar-day {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.jc-calendar-heart-wrap {
+  position: relative;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes jc-ping {
+  75%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.jc-calendar-heart-ping {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(217, 182, 108, 0.55);
+  animation: jc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.jc-calendar-heart-solid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--burgundy);
+  filter: drop-shadow(0 2px 6px rgba(217, 182, 108, 0.45));
+}
+
+.jc-calendar-heart-num {
+  position: relative;
+  margin-top: -3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .jc-couple-row {
+    flex-direction: row;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .jc-couple-figure {
+    margin: 0;
+    flex: 1;
+  }
+  .jc-couple-arch-wrap,
+  .jc-couple-caption {
+    max-width: none;
+  }
+  .jc-couple-parents {
+    min-height: 3.7em;
+  }
+  .jc-couple-divider {
+    display: block;
+    width: 1px;
+    height: 96px;
+    align-self: center;
+    background: var(--line);
+    flex-shrink: 0;
+  }
 }
 
 .jc-gallery-strip {
@@ -689,12 +1027,24 @@ html[lang="km"] [data-design="jasmine-court"] .jc-heading {
   font-weight: 700;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
+  .sc-bar a {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .sc-circle-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
   .sc-bar a span {
     display: none;
   }
   .sc-bar a {
-    padding: 8px 11px;
+    padding: 8px 10px;
   }
 }
 
